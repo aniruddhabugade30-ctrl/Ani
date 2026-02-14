@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Forever Valentine 💘</title>
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: white;
+      padding: 35px 25px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      max-width: 360px;
+      width: 90%;
+      position: relative;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 10px;
+    }
+
+    .apology {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 90px;
+    }
+
+    button {
+      font-size: 16px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      z-index: 2;
+    }
+
+    #noBtn {
+      background: #444;
+      color: white;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .love {
+      font-size: 18px;
+      color: #ff4d6d;
+      line-height: 1.5;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      animation: fall 3s linear infinite;
+      top: -10px;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="card">
+    <h1>Hey Lavanya 💖</h1>
+
+    <p class="apology">
+      I know I’m asking this a little late…<br>
+      but I’m not asking for a day.<br>
+      I’m asking with intention.
+    </p>
+
+    <h2>Will you be my Valentine forever? 💍</h2>
+
+    <div class="buttons">
+      <button id="noBtn">No 🙃</button>
+      <button id="yesBtn">Yes 😍</button>
+    </div>
+  </div>
+
+  <!-- Sounds -->
+  <audio id="noSound" src="https://www.myinstants.com/media/sounds/pop.mp3"></audio>
+  <audio id="heartbeat" src="https://www.myinstants.com/media/sounds/heartbeat.mp3" loop></audio>
+  <audio id="yesSound" src="https://www.myinstants.com/media/sounds/tada-fanfare.mp3"></audio>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const card = document.getElementById("card");
+    const noSound = document.getElementById("noSound");
+    const yesSound = document.getElementById("yesSound");
+    const heartbeat = document.getElementById("heartbeat");
+
+    let noClicks = 0;
+    let scale = 1;
+
+    heartbeat.volume = 0.4;
+    heartbeat.play();
+
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("click", () => {
+      noClicks++;
+      scale += 0.25;
+      noBtn.style.transform = `scale(${scale})`;
+      noSound.play();
+
+      if (noClicks >= 2) {
+        yesBtn.style.display = "block";
+      }
+    });
+
+    function moveNo() {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 120);
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+
+    yesBtn.addEventListener("click", () => {
+      heartbeat.pause();
+      yesSound.play();
+      launchConfetti();
+
+      card.innerHTML = `
+        <h1>She said YES 💕</h1>
+        <p class="love">
+          Late or not…<br>
+          I choose you.<br><br>
+          Forever starts now 💖<br>
+          — Aniruddha
+        </p>
+      `;
+    });
+
+    function launchConfetti() {
+      for (let i = 0; i < 80; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background = `hsl(${Math.random()*360}, 100%, 50%)`;
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 3000);
+      }
+    }
+  </script>
+
+</body>
+</html>
